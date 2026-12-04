@@ -3,7 +3,7 @@
 # ---------------------------------------------------------------------------
 # base: PHP with the extensions every stage needs.
 # ---------------------------------------------------------------------------
-FROM php:8.5-fpm AS base
+FROM php:8.6-fpm AS base
 
 ENV COMPOSER_ALLOW_SUPERUSER=1
 
@@ -94,7 +94,7 @@ CMD ["php-fpm"]
 # ---------------------------------------------------------------------------
 # web: nginx serving the public directory and passing PHP to the app service.
 # ---------------------------------------------------------------------------
-FROM nginx:1.31.7-alpine AS web
+FROM nginx:1.31.10-alpine AS web
 
 COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
 COPY --from=app /var/www/html/public /var/www/html/public
