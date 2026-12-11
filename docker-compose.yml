@@ -189,7 +189,7 @@ services:
 
     # Append-only persistence keeps queued and delayed jobs across restarts.
     redis:
-        image: redis:8.10.3-alpine
+        image: redis:8.12.1-alpine
         command: ['redis-server', '--appendonly', 'yes']
         volumes:
             - redis:/data
@@ -225,7 +225,7 @@ services:
 
     # Load test against the running stack and its mock provider: docker compose --profile loadtest run --rm k6
     k6:
-        image: grafana/k6:1.3.0
+        image: grafana/k6:2.4.0
         profiles: ['loadtest']
         command: ['run', '/scripts/load.js']
         volumes:
